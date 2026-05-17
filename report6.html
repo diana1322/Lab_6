@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчет по лабораторной работе №6</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; color: #333; line-height: 1.6; margin: 0; padding: 20px 0; }
+        .container { width: 80%; max-width: 1000px; margin: 0 auto; background-color: #fff; padding: 30px; box-shadow: 0 0 15px rgba(0,0,0,0.1); border-radius: 8px; }
+        h1, h2 { color: #9370DB; text-align: center; }
+        .intro-text { text-align: center; font-size: 1.1em; margin-bottom: 30px; }
+        .screenshot-description { background-color: #E6E6FA; padding: 15px 25px; margin: 20px auto; border-radius: 8px; border-left: 5px solid #DA70D6; text-align: left; }
+        .screenshot-description h3 { color: #9932CC; margin-top: 0; }
+        p { margin: 10px 0; }
+        .image-wrapper { text-align: center; }
+        img { max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 4px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .command { background-color: #fbeed5; color: #c0392b; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-weight: bold; }
+        hr { border: 0; height: 1px; background: #ddd; margin: 40px 0; }
+        a { color: #9370DB; font-weight: bold; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Отчет по лабораторной работе №6: Панель администратора</h1>
+        <p class="intro-text">В ходе выполнения задания №6 реализована HTTP-авторизация администратора. Учетные данные админа хранятся в БД. Разработан интерфейс для вывода статистики, а также редактирования и удаления анкет пользователей. Соблюдены принципы DRY и KISS.</p>
+
+        <hr>
+
+        <h2>Пункт 1: Создание таблицы для администратора</h2>
+        <div class="screenshot-description">
+            <h3>Скриншот 1: Работа в консоли MySQL (PuTTY)</h3>
+            <p>В соответствии с заданием, логин и пароль администратора не хранятся в коде (хардкод). В консоли была создана отдельная таблица <span class="command">admin_users</span>. Пароль зашифрован с помощью функции MD5(). В скрипте <span class="command">admin.php</span> введенные в HTTP-окне данные сверяются именно с этой таблицей через PDO.</p>
+        </div>
+        <div class="image-wrapper">
+            <img src="1.png" alt="Скриншот 1: Создание таблицы">
+        </div>
+        <div class="image-wrapper">
+            <img src="1.1.png" alt="Скриншот 1: Создание таблицы">
+        </div>
+        <div class="image-wrapper">
+            <img src="1.2.png" alt="Скриншот 1: Создание таблицы">
+        </div>
+
+        <hr>
+
+        <h2>Пункт 2: Статистика и вывод данных</h2>
+        <div class="screenshot-description">
+            <h3>Скриншот 2: Панель администратора</h3>
+            <p>После успешной HTTP-авторизации администратор попадает в панель управления. В верхней части реализован вывод статистики: скрипт делает сложный запрос <span class="command">JOIN</span> с группировкой <span class="command">GROUP BY</span>, чтобы посчитать количество пользователей, выбравших каждый конкретный язык программирования. Ниже выводится таблица со всеми анкетами (команда <span class="command">SELECT * FROM application</span>).</p>
+        </div>
+        <div class="image-wrapper">
+            <img src="2.png" alt="Скриншот 2: Панель и статистика">
+        </div>
+
+        <hr>
+
+        <h2>Пункт 3: Редактирование данных</h2>
+        <div class="screenshot-description">
+            <h3>Скриншот 3: Интерфейс редактирования</h3>
+            <p>При нажатии на кнопку "Редактировать", администратору через GET-параметр <span class="command">edit_id</span> открывается форма, предзаполненная данными конкретного пользователя. Выполняется запрос <span class="command">UPDATE</span> для перезаписи данных в БД. Применен принцип KISS (сделан простой и понятный интерфейс).</p>
+        </div>
+        <div class="image-wrapper">
+            <img src="3.png" alt="Скриншот 3: Редактирование">
+        </div>
+        <div class="image-wrapper">
+            <img src="3.1.png" alt="Скриншот 3: Редактирование">
+        </div>
+
+        <hr>
+
+        <h2>Пункт 4: Удаление данных</h2>
+        <div class="screenshot-description">
+            <h3>Скриншот 4: Результат работы скрипта</h3>
+            <p>При нажатии на кнопку "Удалить" скрипт запускает SQL-транзакцию (<span class="command">beginTransaction</span>). Это гарантирует, что данные сначала удалятся из дочерней таблицы связей (application_languages), а только затем из основной, не нарушая ссылочную целостность базы данных. На скриншоте виден результат редактирования и удаления.</p>
+        </div>
+        <div class="image-wrapper">
+            <img src="4.png" alt="Скриншот 4: Удаление">
+        </div>
+        <div class="image-wrapper">
+            <img src="4.1.png" alt="Скриншот 4: Удаление">
+        </div>
+
+        <hr>
+
+        <div class="screenshot-description">
+            <h3>Ссылка на выполненную работу</h3>
+            <p><a href="http://u82363.kubsu-dev.ru/Lab_6/admin.php" target="_blank">http://u82363.kubsu-dev.ru/Lab_6/admin.php</a></p>
+            <p><em>Данные для входа — Логин: admin / Пароль: 123</em></p>
+            <p>Ссылка на репозиторий GitHub также прикреплена в системе Moodle.</p>
+        </div>
+
+    </div>
+</body>
+</html>
